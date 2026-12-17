@@ -1,0 +1,17 @@
+{
+  "type": "script",
+  "enabled": true,
+  "name": "正则名称全显示",
+  "id": "20b78d2b-b6f5-47c2-8c0c-0ef289279c20",
+  "content": "/* 正则名称全显示（neko，2026-12-17 v3）\n * 只作用原生正则列表行：名称换行显示全，不改行高布局、不全局扫省略号，\n * 避免 SPreset 等第三方面板点击错位。 */\n(() => {\n  'use strict';\n  const host = (() => { try { return window.parent?.document ? window.parent : window; } catch { return window; } })();\n  const doc = host.document;\n  const style = doc.createElement('style');\n  style.textContent = `\n    #regex_container .regex-script-label { flex-wrap: wrap !important; height: auto !important; }\n    #regex_container .regex_script_name {\n      white-space: normal !important; overflow: visible !important;\n      text-overflow: clip !important; word-break: break-all !important;\n      line-height: 1.35 !important;\n    }`;\n  doc.head.appendChild(style);\n})();\n",
+  "info": "扩展面板里被截断的正则名称换行显示全。只改显示。",
+  "button": {
+    "enabled": false,
+    "buttons": []
+  },
+  "data": {},
+  "export_with": {
+    "data": true,
+    "button": true
+  }
+}
